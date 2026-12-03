@@ -1,0 +1,43 @@
+[package]
+name = "zgm-integrations"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.94"
+description = "Connections of an application's tenants with outside services over OAuth, in PostgreSQL"
+authors = ["Paweł Zygmunt"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/zgm-framework/zgm-framework"
+readme = "README.md"
+keywords = ["oauth", "integrations", "postgres", "sqlx", "multitenancy"]
+categories = ["web-programming", "database"]
+# Not published on crates.io: the crate is used as a git dependency for now.
+publish = false
+
+[dependencies]
+# The trait of secrets the application gives the builder has `async` functions.
+async-trait = "=0.1.92"
+# The state and the PKCE verifier are written as text a link can carry.
+base64 = "=0.23.1"
+bon = "=3.10.2"
+# The state and the PKCE verifier come from the randomness of the operating system.
+getrandom = "=0.4.3"
+# The PKCE challenge is the SHA-256 of the verifier.
+sha2 = "=0.11.1"
+# The answers of providers to the exchange of a code are JSON, read as a tree of values, as
+# their shapes differ.
+serde_json = "=1.0.154"
+sqlx = { version = "=0.9.0", default-features = false, features = ["postgres", "runtime-tokio", "migrate", "macros", "uuid"] }
+thiserror = "=2.0.21"
+# The loop that deletes the notes nobody came back for runs as a task of the runtime, and a
+# request to a provider has a limit of time.
+tokio = { version = "=1.54.1", default-features = false, features = ["rt", "time"] }
+# The values in the link to the consent screen are encoded as a query of a URL.
+url = "=2.5.9"
+uuid = "=1.26.1"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[dev-dependencies]
+tokio = { version = "=1.54.1", default-features = false, features = ["macros", "rt", "sync", "test-util"] }
