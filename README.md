@@ -9,6 +9,7 @@ This is a collection of modules extracted from [leads.run](https://leads.run), w
 | [`zgm-limits`](zgm-limits/README.md) | Attempt limits (sign-in, codes, exports) counted in PostgreSQL: one statement per attempt, rules a tenant can override, a list of blocked keys, audit events. Depends on no other module. |
 | [`zgm-settings`](zgm-settings/README.md) | The settings of tenants in PostgreSQL: each module gives the defaults of its settings with their bounds, kept in the database, and a company changes only what it wants; read, set within the bounds, restore the default, list them all, change a default. Depends on no other module. |
 | [`zgm-iam`](zgm-iam/README.md) | The tenants of an application and their users in PostgreSQL, so that a copy of the database does not say who they are: names encrypted by the application, states, deletion after a window, a loop that deletes. Depends on no other module; its settings come through a trait, e.g. from `zgm-settings`. |
+| [`zgm-http-client`](zgm-http-client/README.md) | An HTTP client over `reqwest` with its protections always on, for requests that carry secrets: HTTPS only with the certificates of the system, no redirects, no address inside a network also after DNS, limits of time and of the size of an answer, errors without the address, trying again only when the server surely did not do it. Depends on no other module, and needs no database. |
 
 More modules will be added here as they are ready.
 

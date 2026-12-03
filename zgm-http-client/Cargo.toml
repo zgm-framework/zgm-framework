@@ -1,0 +1,39 @@
+[package]
+name = "zgm-http-client"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.94"
+description = "An HTTP client over reqwest with its protections always on: HTTPS only, the certificates of the system, no redirects followed, limits of time, no proxy of the system, errors without the address"
+authors = ["Paweł Zygmunt"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/zgm-framework/zgm-framework"
+readme = "README.md"
+keywords = ["http", "client", "https", "reqwest"]
+categories = ["web-programming::http-client"]
+# Not published on crates.io: the crate is used as a git dependency for now.
+publish = false
+
+[dependencies]
+# The builders of the client and of a request, as in the other crates of this repository.
+bon = "=3.10.2"
+# The client underneath. Without its default features, so the proxy of the system is not even
+# compiled in; `rustls` checks certificates against the list of the system, `form` encodes a
+# form, `http2` speaks HTTP/2 to the servers that offer it.
+reqwest = { version = "=0.13.5", default-features = false, features = ["rustls", "form", "http2"] }
+thiserror = "=2.0.21"
+# The resolver of names of the system, in the runtime reqwest already runs on, so the addresses
+# of a name can be checked before the client connects to them; and the pauses between tries.
+tokio = { version = "=1.54.1", default-features = false, features = ["net", "time"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[dev-dependencies]
+# A test authority and a certificate for a server on 127.0.0.1, made anew in every test. With
+# the cryptography reqwest already brings, not a second one.
+rcgen = { version = "=0.14.10", default-features = false, features = ["aws_lc_rs"] }
+# The TLS of that server; both already come with reqwest, in these versions.
+rustls = "=0.23.46"
+tokio-rustls = "=0.26.6"
+tokio = { version = "=1.54.1", default-features = false, features = ["macros", "rt", "net", "io-util", "time"] }
